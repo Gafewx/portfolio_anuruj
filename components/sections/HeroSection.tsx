@@ -95,24 +95,41 @@ export function HeroSection() {
           </motion.h1>
         </div>
 
-        {/* Center — photo (flush to bottom) */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
-          className="relative mx-6 flex h-full w-[360px] shrink-0 items-end xl:w-[760px]"
-        >
-          <div className="relative h-[100%] w-full">
-            <Image
-              src={HERO_IMAGE}
-              alt="Anuruj Sudsakorn"
-              fill
-              priority
-              className="object-contain object-bottom"
-              sizes="1000px"
-            />
-          </div>
-        </motion.div>
+        {/* Center — photo (flush to bottom, standing-up reveal) */}
+        <div className="relative mx-6 flex h-full w-[360px] shrink-0 items-end xl:w-[760px]">
+          {/* Clip mask: reveals from bottom edge upward */}
+          <motion.div
+            className="relative h-[100%] w-full overflow-hidden"
+            initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
+            animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+            transition={{
+              duration: 1.1,
+              delay: 0.25,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            {/* Image rises upward while the clip unmasks it */}
+            <motion.div
+              className="relative h-[100%] w-full"
+              initial={reduce ? false : { y: "18%", opacity: 0.6 }}
+              animate={{ y: "0%", opacity: 1 }}
+              transition={{
+                duration: 1.1,
+                delay: 0.25,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <Image
+                src={HERO_IMAGE}
+                alt="Anuruj Sudsakorn"
+                fill
+                priority
+                className="object-contain object-bottom"
+                sizes="1000px"
+              />
+            </motion.div>
+          </motion.div>
+        </div>
 
         {/* Right — role */}
         <div className="flex flex-col items-end justify-center gap-3 text-right">
@@ -153,16 +170,37 @@ export function HeroSection() {
           </h1>
           <p className="mt-2 text-base text-zinc-400">Full Stack Developer</p>
         </div>
-        <div className="relative h-64 w-48 shrink-0">
-          <Image
-            src={HERO_IMAGE}
-            alt="Anuruj Sudsakorn"
-            fill
-            priority
-            className="object-contain object-bottom"
-            sizes="192px"
-          />
-        </div>
+        {/* Mobile photo — same standing-up emergence */}
+        <motion.div
+          className="relative h-64 w-48 shrink-0 overflow-hidden"
+          initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
+          animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+          transition={{
+            duration: 1.0,
+            delay: 0.3,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        >
+          <motion.div
+            className="relative h-full w-full"
+            initial={reduce ? false : { y: "18%", opacity: 0.6 }}
+            animate={{ y: "0%", opacity: 1 }}
+            transition={{
+              duration: 1.0,
+              delay: 0.3,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <Image
+              src={HERO_IMAGE}
+              alt="Anuruj Sudsakorn"
+              fill
+              priority
+              className="object-contain object-bottom"
+              sizes="192px"
+            />
+          </motion.div>
+        </motion.div>
         {/* Mobile social icons horizontal */}
         <div className="flex items-center gap-5">
           {SOCIAL_LINKS.map(({ label, href, Icon }) => (
